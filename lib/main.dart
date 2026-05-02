@@ -1,18 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/weather_screen.dart';
+import 'package:flutter_application_1/cubits/todo_cubit.dart';
+import 'package:flutter_application_1/todos_screen.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive_flutter/adapters.dart';
-
-// import 'mylibrary_screen.dart';
+import 'todo_model.dart';
 
 void main() async{
-  // Ensure Widgets inited
   WidgetsFlutterBinding.ensureInitialized();
 
   // Init hive
   await Hive.initFlutter();
 
   // Open/Create The box
-  await Hive.openBox('lib');
+  await Hive.openBox('todo');
+
+  Hive.registerAdapter(TodoModelAdapter());
 
   runApp(const MyApp());
 }
@@ -25,7 +27,9 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: WeatherScreen(),
+      home: BlocProvider(create: (context) => TodoCubit(),
+      child: TodosScreen(),
+      ),
     );
   }
 }
