@@ -11,10 +11,10 @@ void main() async{
   // Init hive
   await Hive.initFlutter();
 
+  Hive.registerAdapter(TodoModelAdapter());
+
   // Open/Create The box
   await Hive.openBox('todo');
-
-  Hive.registerAdapter(TodoModelAdapter());
 
   runApp(const MyApp());
 }

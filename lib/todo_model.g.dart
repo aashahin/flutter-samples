@@ -8,7 +8,7 @@ part of 'todo_model.dart';
 
 class TodoModelAdapter extends TypeAdapter<TodoModel> {
   @override
-  final int typeId = 0;
+  final int typeId = 10;
 
   @override
   TodoModel read(BinaryReader reader) {

@@ -69,10 +69,15 @@ class _TodosScreenState extends State<TodosScreen> {
                 final todo = todos[index];
                 return ListTile(
                   title: Text(todo.title),
-                  leading: Icon(
-                    todo.isDone
-                        ? Icons.check_box
-                        : Icons.check_box_outline_blank,
+                  leading: InkWell(
+                    onTap: () {
+                      context.read<TodoCubit>().updateTodo(index, !todo.isDone);
+                    },
+                    child: Icon(
+                      todo.isDone
+                          ? Icons.check_box
+                          : Icons.check_box_outline_blank,
+                    ),
                   ),
                 );
               },
