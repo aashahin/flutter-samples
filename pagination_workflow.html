@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شرح طريقة عمل الـ Pagination (Cubit)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --primary-light: #E0E7FF;
+            --secondary: #10B981;
+            --secondary-light: #D1FAE5;
+            --warning: #F59E0B;
+            --warning-light: #FEF3C7;
+            --text-main: #1F2937;
+            --bg-color: #F9FAFB;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin: 0 0 10px 0;
+        }
+
+        .header p {
+            color: #6B7280;
+            font-size: 1.2rem;
+            margin: 0;
+        }
+
+        .container {
+            display: flex;
+            gap: 40px;
+            max-width: 1200px;
+            width: 100%;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .column {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            position: relative;
+        }
+
+        .column-title {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px dashed #CBD5E1;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .card.start { border-color: var(--primary-light); background: var(--primary-light); }
+        .card.loading { border-color: var(--warning); border-left-width: 6px; }
+        .card.loaded { border-color: var(--secondary); border-left-width: 6px; }
+        .card.decision { border-color: var(--primary); border-left-width: 6px; }
+
+        .card-title {
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title .badge {
+            font-size: 0.8rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: var(--primary);
+            color: white;
+        }
+
+        .card-title .badge.ui { background: #EC4899; }
+        .card-title .badge.cubit { background: var(--primary); }
+
+        .card-desc {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #4B5563;
+        }
+
+        .code-snippet {
+            background: #1E293B;
+            color: #E2E8F0;
+            padding: 10px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            margin-top: 15px;
+            direction: ltr;
+            text-align: left;
+        }
+
+        /* Arrows */
+        .arrow-down {
+            display: flex;
+            justify-content: center;
+            color: #CBD5E1;
+            font-size: 2rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>رحلة البيانات في التطبيق 🚀</h1>
+        <p>مقارنة بين التحميل العادي (أول مرة) والتحميل الإضافي (Pagination)</p>
+    </div>
+
+    <div class="container">
+        <!-- المسار الأول: أول فتح للتطبيق -->
+        <div class="column">
+            <h2 class="column-title" style="color: var(--warning)">المسار 1: أول مرة نفتح التطبيق</h2>
+            
+            <div class="card start">
+                <div class="card-title">📱 1. فتح التطبيق</div>
+                <div class="card-desc">المستخدم يفتح الشاشة لأول مرة، مفيش أي بيانات معروضة.</div>
+            </div>
+
+            <div class="arrow-down">⬇</div>
+
+            <div class="card decision">
+                <div class="card-title"><span class="badge cubit">Cubit</span> 2. فحص الحالة</div>
+                <div class="card-desc">
+                    الـ Cubit بيسأل: هل أنا عندي بيانات قبل كده؟<br>
+                    <strong>الإجابة: لا (الحالة NewsInitial)</strong>
+                </div>
+            </div>
+
+            <div class="arrow-down">⬇</div>
+
+            <div class="card loading">
+                <div class="card-title"><span class="badge cubit">Cubit</span> 3. إرسال حالة التحميل</div>
+                <div class="card-desc">
+                    يبعث حالة <strong style="color: var(--warning)">NewsLoading</strong> للواجهة.
+                </div>
+                <div class="code-snippet">emit(NewsLoading());</div>
+            </div>
+
+            <div class="arrow-down">⬇</div>
+
+            <div class="card loaded">
+                <div class="card-title"><span class="badge ui">UI</span> 4. استجابة الشاشة</div>
+                <div class="card-desc">
+                    الشاشة بتشوف `NewsLoading` فتفهم إنها لازم <strong>تمسح كل حاجة وتعرض دائرة تحميل كبيرة في النص</strong>.
+                </div>
+            </div>
+            
+            <div class="arrow-down">⬇</div>
+
+            <div class="card loaded" style="background: var(--secondary-light)">
+                <div class="card-title"><span class="badge ui">UI</span> 5. ظهور الأخبار</div>
+                <div class="card-desc">
+                    البيانات توصل (NewsLoaded)، الشاشة تعرض القائمة وبأسفلها زر "Load More".
+                </div>
+            </div>
+        </div>
+
+        <!-- المسار الثاني: التحميل الإضافي -->
+        <div class="column">
+            <h2 class="column-title" style="color: var(--primary)">المسار 2: الضغط على Load More</h2>
+            
+            <div class="card start" style="background: var(--secondary-light); border-color: var(--secondary);">
+                <div class="card-title">👆 1. المستخدم يطلب المزيد</div>
+                <div class="card-desc">الشاشة مليانة بـ 10 أخبار، والمستخدم داس على زر جلب المزيد.</div>
+            </div>
+
+            <div class="arrow-down">⬇</div>
+
+            <div class="card decision">
+                <div class="card-title"><span class="badge cubit">Cubit</span> 2. فحص الحالة</div>
+                <div class="card-desc">
+                    الـ Cubit بيسأل: هل أنا عندي بيانات قبل كده؟<br>
+                    <strong>الإجابة: أيوه! (الحالة NewsLoaded)</strong>
+                </div>
+                <div class="code-snippet">if (state is NewsLoaded)</div>
+            </div>
+
+            <div class="arrow-down">⬇</div>
+
+            <div class="card loading">
+                <div class="card-title"><span class="badge cubit">Cubit</span> 3. إرسال حالة التحميل الإضافي</div>
+                <div class="card-desc">
+                    يبعث حالة <strong style="color: var(--primary)">NewsPaginationLoading</strong><br>
+                    <strong>وياخد معاه الأخبار القديمة!</strong> عشان متضيعش.
+                </div>
+                <div class="code-snippet">emit(NewsPaginationLoading(<br>&nbsp;&nbsp;(state as NewsLoaded).articles<br>));</div>
+            </div>
+
+            <div class="arrow-down">⬇</div>
+
+            <div class="card loaded">
+                <div class="card-title"><span class="badge ui">UI</span> 4. استجابة الشاشة الأنيقة</div>
+                <div class="card-desc">
+                    الشاشة بتشوف `NewsPaginationLoading` فتفهم إنها <strong>لازم تعرض الأخبار القديمة عادي، وتحط دايرة صغيرة تحت بس!</strong>
+                </div>
+            </div>
+
+            <div class="arrow-down">⬇</div>
+
+            <div class="card loaded" style="background: var(--secondary-light)">
+                <div class="card-title"><span class="badge ui">UI</span> 5. دمج الأخبار</div>
+                <div class="card-desc">
+                    الأخبار الجديدة توصل، الـ Cubit يدمجهم مع بعض ويبعتهم تاني كـ (NewsLoaded)، القائمة تطول!
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

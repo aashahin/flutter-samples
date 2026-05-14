@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فيلم: حكاية تحميل الأخبار</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #111;
+            color: white;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .title {
+            text-align: center;
+            color: #EAB308;
+            font-size: 3rem;
+            text-shadow: 0 0 20px rgba(234, 179, 8, 0.5);
+            margin-bottom: 40px;
+        }
+
+        .film-strip {
+            background-color: #222;
+            padding: 20px;
+            border-radius: 10px;
+            border: 4px dashed #555;
+            max-width: 800px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .scene {
+            background: #000;
+            border: 2px solid #333;
+            border-radius: 12px;
+            padding: 20px;
+            position: relative;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeIn 1s forwards;
+        }
+
+        .scene:nth-child(1) { animation-delay: 0.5s; }
+        .scene:nth-child(2) { animation-delay: 1.5s; }
+        .scene:nth-child(3) { animation-delay: 3.5s; }
+        .scene:nth-child(4) { animation-delay: 5.5s; }
+        .scene:nth-child(5) { animation-delay: 7.5s; }
+        .scene:nth-child(6) { animation-delay: 9.5s; }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .scene-number {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            background: #EAB308;
+            color: black;
+            font-size: 1.5rem;
+            font-weight: 900;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 3px solid #111;
+        }
+
+        .dialogue {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .chat {
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            max-width: 80%;
+            line-height: 1.5;
+        }
+
+        .ui-chat {
+            background: #2563EB;
+            align-self: flex-start;
+            border-bottom-right-radius: 0;
+        }
+
+        .cubit-chat {
+            background: #16A34A;
+            align-self: flex-end;
+            border-bottom-left-radius: 0;
+        }
+
+        .visual {
+            text-align: center;
+            font-size: 4rem;
+            margin: 10px 0;
+        }
+
+        .action {
+            text-align: center;
+            color: #9CA3AF;
+            font-style: italic;
+            font-size: 1.1rem;
+            margin-top: 15px;
+            background: #333;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1 class="title">🎬 حكاية Load More 🍿</h1>
+
+    <div class="film-strip">
+
+        <!-- المشهد 1 -->
+        <div class="scene">
+            <div class="scene-number">1</div>
+            <div class="visual">📱 ➡️ 🧠</div>
+            <div class="dialogue">
+                <div class="chat ui-chat"><strong>الشاشة:</strong> يا أستاذ Cubit، المستخدم داس على زرار Load More! هات أخبار كمان!</div>
+            </div>
+        </div>
+
+        <!-- المشهد 2 -->
+        <div class="scene">
+            <div class="scene-number">2</div>
+            <div class="visual">🤔</div>
+            <div class="dialogue">
+                <div class="chat cubit-chat"><strong>الـ Cubit (بيفكر):</strong> دقيقة واحدة.. لو أنا بعتتلها حالة (NewsLoading) العادية، هتمسح كل الشاشة وتحط دايرة كبيرة في النص، والمستخدم هيزعل إن الأخبار القديمة طارت!</div>
+                <div class="chat cubit-chat"><strong>الـ Cubit:</strong> لازم أتصرف بذكاء! إحنا فعلاً عندنا أخبار قديمة (احنا في حالة NewsLoaded).</div>
+            </div>
+        </div>
+
+        <!-- المشهد 3 -->
+        <div class="scene">
+            <div class="scene-number">3</div>
+            <div class="visual">💡 📦</div>
+            <div class="dialogue">
+                <div class="chat cubit-chat"><strong>الـ Cubit:</strong> يا شاشة! خدي الأخبار القديمة أهي معاكي، واعرضي معاها الحالة الجديدة اللي اسمها (NewsPaginationLoading)!</div>
+            </div>
+            <div class="action">(الـ Cubit بيبعت الحالة الجديدة ومعاها كرتونة فيها الأخبار القديمة)</div>
+        </div>
+
+        <!-- المشهد 4 -->
+        <div class="scene">
+            <div class="scene-number">4</div>
+            <div class="visual">😍 ⏳</div>
+            <div class="dialogue">
+                <div class="chat ui-chat"><strong>الشاشة:</strong> الله ينور عليك! أنا كده فهمت. أنا هفضل عارضة الأخبار القديمة زي ما هي، وهحط بس "دايرة تحميل صغننة" تحت خالص مكان زرار Load More عشان أصبر المستخدم لحد ما الداتا تيجي.</div>
+            </div>
+        </div>
+
+        <!-- المشهد 5 -->
+        <div class="scene">
+            <div class="scene-number">5</div>
+            <div class="visual">📡 📥</div>
+            <div class="dialogue">
+                <div class="chat cubit-chat"><strong>الـ Cubit:</strong> ألو يا إنترنت، هات لي الـ 10 أخبار اللي عليهم الدور لو سمحت.</div>
+            </div>
+            <div class="action">(الإنترنت بيرد ويبعت الأخبار الجديدة)</div>
+        </div>
+
+        <!-- المشهد 6 -->
+        <div class="scene">
+            <div class="scene-number">6</div>
+            <div class="visual">🎉 📜📜</div>
+            <div class="dialogue">
+                <div class="chat cubit-chat"><strong>الـ Cubit:</strong> يا شاشة خدي! أنا لزقت الـ 10 القدام مع الـ 10 الجداد، خدي الـ 20 خبر كلهم دفعة واحدة في حالة (NewsLoaded) النهائية!</div>
+                <div class="chat ui-chat"><strong>الشاشة:</strong> استلمت يا ريس! هشيل دايرة التحميل اللي تحت وأعرض القائمة كلها طويلة وجميلة!</div>
+            </div>
+            <div class="action">النهاية.. والمستخدم مبسوط 😊</div>
+        </div>
+
+    </div>
+
+    <script>
+        // سكريبت بسيط عشان نخلي المشاهد تظهر بالتدريج لما ننزل بالماوس
+        const scenes = document.querySelectorAll('.scene');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        });
+        
+        scenes.forEach(scene => {
+            scene.style.animationPlayState = 'paused';
+            observer.observe(scene);
+        });
+    </script>
+</body>
+</html>
